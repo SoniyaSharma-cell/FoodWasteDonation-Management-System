@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NGO Service Portal - SmartFood</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0b0e14; color: white; display: flex; min-height: 100vh; }
+
+        /* Sidebar */
+        .sidebar { width: 240px; background: #0f121a; border-right: 1px solid #1e2533; padding: 25px; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #00d2ff; margin-bottom: 40px; }
+        .nav-item { display: block; padding: 12px; color: #00d2ff; text-decoration: none; border-radius: 8px; margin-bottom: 10px; background: rgba(0, 210, 255, 0.1); font-weight: bold; }
+        .logout { color: #ff4d4d; text-decoration: none; margin-top: 20px; display: block; font-size: 0.9rem; }
+
+        /* Main Content */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        h1 { font-size: 1.8rem; margin-bottom: 25px; }
+        .section-title { color: #00d2ff; font-size: 1.1rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; }
+
+        /* Food Cards Grid */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 50px; }
+        .card { background: #161b26; border-radius: 12px; padding: 20px; border: 1px solid #1e2533; }
+        .card h3 { color: #00d2ff; font-size: 1.1rem; margin-bottom: 10px; }
+        .card p { font-size: 0.85rem; color: #8b8f9a; margin-bottom: 6px; }
+        
+        .status-tag { background: #1a4d3c; color: #00ffaa; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-top: 10px; }
+        .status-pending { background: #443311; color: #ffaa00; }
+        
+        .btn-claim { width: 100%; background: #00d2ff; color: black; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .btn-claim:hover { background: #00b8e6; }
+
+        /* Public Hunger Reports Section */
+        .hunger-title { color: #ff4d4d; font-size: 1.1rem; margin-bottom: 20px; text-transform: uppercase; }
+        .hunger-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .hunger-card { background: #1a1414; border-radius: 12px; padding: 20px; border: 1px solid #442222; }
+        .hunger-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .count-badge { background: #ff4d4d; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">SmartFood</div>
+        <a href="/ngo_dashboard" class="nav-item">🏠 Dashboard</a>
+        <a href="/logout" class="logout">↪ Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1>NGO Service Portal</h1>
+        
+        <div class="section-title">📦 Active Delivery Points</div>
+        <div class="grid">
+            {% for item in food_items %}
+            <div class="card">
+                <h3>{{ item.item_name }}</h3>
+                <p><strong>Pickup From:</strong> {{ item.event_type }} / Donor Location</p>
+                <p><strong>Quantity:</strong> {{ item.quantity }} | <strong>Fresh:</strong> {{ item.expiry_time }}</p>
+                
+                {% if item.status == 'Available' %}
+                <form action="/request_food/{{ item.id }}" method="POST">
+                    <button type="submit" class="btn-claim">SEND CLAIM REQUEST</button>
+                </form>
+                {% elif item.status == 'Pending' %}
+                <span class="status-tag status-pending">PENDING APPROVAL</span>
+                {% elif item.status == 'Claimed' %}
+                <span class="status-tag">✔ READY FOR PICKUP</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="hunger-title">📢 Public Hunger Reports</div>
+        <div class="hunger-grid">
+            {% for r in reports %}
+            <div class="hunger-card">
+                <div class="hunger-header">
+                    <strong style="font-size: 0.9rem;">{{ r.location_address }}</strong>
+                    <span class="count-badge">{{ r.estimated_people }} People</span>
+                </div>
+                <p style="font-size: 0.85rem; color: #8b8f9a;">Reported by {{ r.reporter_name }}. Immediate assistance requested in this area.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

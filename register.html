@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Join Our Mission</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body, html { height: 100%; width: 100%; overflow: hidden; }
+
+        .container {
+            height: 100vh; width: 100%;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1950"); 
+            background-size: cover; background-position: center;
+        }
+
+        .register-box {
+            background: rgba(25, 33, 44, 0.8);
+            padding: 35px; border-radius: 10px;
+            width: 450px; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        h2 { margin-bottom: 20px; font-weight: 400; font-size: 1.8rem; }
+
+        input, select {
+            width: 100%; padding: 10px; margin-bottom: 12px;
+            border-radius: 5px; border: none; outline: none;
+            font-size: 0.95rem; background: white;
+        }
+
+        .btn-register {
+            width: 100%; padding: 12px;
+            background-color: transparent; color: #00d2ff;
+            border: 1px solid #00d2ff; border-radius: 5px;
+            font-weight: bold; cursor: pointer;
+            text-transform: uppercase; font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover { background-color: #00d2ff; color: black; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="register-box">
+            <h2>Join Our Mission</h2>
+            <form action="/register" method="POST">
+                <input type="text" name="name" placeholder="Full Name/Organization" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Password" required>
+                
+                <select name="role" required>
+                    <option value="" disabled selected>Hotel / Donor</option>
+                    <option value="donor">Hotel/Restaurant</option>
+                    <option value="ngo">NGO/Volunteer</option>
+                </select>
+
+                <button type="submit" class="btn-register">REGISTER NOW</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

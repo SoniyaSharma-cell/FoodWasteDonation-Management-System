@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFood - Donating Happiness</title>
+    <style>
+        /* --- Original CSS (100% Documentation Match) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body, html { height: 100%; width: 100%; overflow: hidden; background-color: #1a1a1a; }
+
+        .hero {
+            height: 100vh; width: 100%;
+            display: flex; justify-content: center; align-items: center; text-align: center;
+            position: relative;
+            /* Direct Online Image Link - No 404 Tension */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1950"); 
+            background-size: cover; background-position: center;
+        }
+
+        .hero-content { color: white; z-index: 10; }
+        .hero-content h1 { font-size: 5.5rem; font-weight: 800; margin-bottom: 10px; text-shadow: 0 0 20px rgba(0,210,255,0.4); }
+        .hero-content h1 span { color: #00d2ff; }
+        .hero-content p { font-size: 1.4rem; margin-bottom: 40px; font-weight: 400; line-height: 1.5; }
+
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; }
+        .btn { padding: 12px 50px; border-radius: 35px; text-decoration: none; font-weight: bold; font-size: 1.1rem; border: 2px solid #00d2ff; transition: 0.3s ease; }
+        .btn-login { background-color: #00d2ff; color: black; }
+        .btn-join { background-color: transparent; color: white; }
+        .btn-join:hover { background-color: #00d2ff; color: black; box-shadow: 0 0 20px #00d2ff; }
+
+        /* Right Corner Box */
+        .recent-reports {
+            position: absolute; top: 30px; right: 30px; width: 320px;
+            background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(15px);
+            border-radius: 18px; padding: 20px; color: white; text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .reports-header { color: #ff9f43; font-weight: bold; margin-bottom: 15px; text-align: center; font-size: 1rem; text-transform: uppercase; }
+
+        /* Red Floating Button */
+        .btn-report-float {
+            position: absolute; bottom: 40px; right: 40px;
+            background-color: #ff4d4d; width: 70px; height: 70px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; text-decoration: none;
+            box-shadow: 0 6px 25px rgba(255, 77, 77, 0.5); font-size: 2.2rem; color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smart<span>Food</span></h1>
+            <p>No One Should Sleep Hungry Tonight.<br>Join the mission to fight hunger in Pune.</p>
+            
+            <div class="hero-buttons">
+                <a href="/login" class="btn btn-login">LOGIN</a>
+                <a href="/register" class="btn btn-join">JOIN US</a>
+            </div>
+        </div>
+
+        <div class="recent-reports">
+            <div class="reports-header">📢 Recent Hunger Reports</div>
+            {% for report in reports %}
+            <div style="font-size: 0.85rem; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">
+                <strong>📍 {{ report.location_address }}</strong><br>
+                People: {{ report.estimated_people }}
+            </div>
+            {% endfor %}
+            {% if not reports %}
+            <p style="text-align: center; font-size: 0.8rem; opacity: 0.7;">Fetching live data...</p>
+            {% endif %}
+        </div>
+
+        <a href="/report_hunger" class="btn-report-float">📢</a>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Hunger Location - SmartFood</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0a0a0a; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .report-card {
+            background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 20px;
+            backdrop-filter: blur(15px); border: 1px solid #ff4d4d; width: 450px;
+        }
+        h2 { color: #ff4d4d; margin-bottom: 20px; text-align: center; text-transform: uppercase; }
+        input, textarea {
+            width: 100%; padding: 12px; margin: 10px 0; background: #111; border: 1px solid #333;
+            color: white; border-radius: 8px; outline: none;
+        }
+        input:focus { border-color: #ff4d4d; }
+        .btn-report {
+            width: 100%; padding: 12px; background: #ff4d4d; color: white; border: none;
+            border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px;
+        }
+        .btn-report:hover { box-shadow: 0 0 15px #ff4d4d; }
+    </style>
+</head>
+<body>
+    <div class="report-card">
+        <h2>📢 Report Hunger</h2>
+        <form action="/report_hunger" method="POST">
+            <input type="text" name="reporter_name" placeholder="Your Name" required>
+            <input type="text" name="location_address" placeholder="Enter Area Address (Manually)" required>
+            <input type="number" name="estimated_people" placeholder="Approx. Number of People" required>
+            <textarea name="description" placeholder="Short details (Optional)" rows="3"></textarea>
+            <button type="submit" class="btn-report">SUBMIT REPORT</button>
+        </form>
+    </div>
+</body>
+</html>

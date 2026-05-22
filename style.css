@@ -1,0 +1,88 @@
+/* static/css/style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero {
+    height: 100vh;
+    width: 100%;
+    /* EXACT BACKGROUND IMAGE PATH FROM YOUR DOCS */
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/static/images/bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center; /* Horizontally Center content */
+    align-items: center;     /* Vertically Center content */
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.hero-content h1 span {
+    color: #00d2ff; /* Your aqua blue */
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 10px 40px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border: 2px solid #00d2ff;
+    transition: 0.3s;
+}
+
+.btn-login {
+    background-color: #00d2ff;
+    color: white;
+}
+
+.btn-join {
+    background-color: transparent;
+    color: white;
+}
+
+.btn-join:hover {
+    background-color: #00d2ff;
+}
+
+/* Red Floating Button on Bottom Right */
+.btn-report-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #ff4d4d;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(255, 77, 77, 0.4);
+}
+
+.btn-report-float span {
+    font-size: 1.5rem;
+    color: white;
+}

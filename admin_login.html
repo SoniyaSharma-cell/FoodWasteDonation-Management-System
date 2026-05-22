@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Access - SmartFood</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: #050505; height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1454165833467-03a68d588f61?q=80&w=2070');
+            background-size: cover;
+        }
+        .login-card {
+            background: rgba(20, 20, 20, 0.8); padding: 40px; border-radius: 15px; width: 380px;
+            border: 1px solid #00d2ff; box-shadow: 0 0 25px rgba(0, 210, 255, 0.2); text-align: center;
+        }
+        h2 { color: #00d2ff; margin-bottom: 25px; letter-spacing: 3px; }
+        input {
+            width: 100%; padding: 12px; margin-bottom: 15px; background: #111; border: 1px solid #333;
+            color: white; border-radius: 8px; outline: none;
+        }
+        input:focus { border-color: #00d2ff; }
+        .btn-admin {
+            width: 100%; padding: 12px; background: #00d2ff; color: black; border: none;
+            border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .btn-admin:hover { box-shadow: 0 0 20px #00d2ff; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>ADMIN LOGIN</h2>
+        <form action="/admin_login" method="POST">
+            <input type="email" name="email" placeholder="Admin Username" required>
+            <input type="password" name="password" placeholder="Secure Password" required>
+            <button type="submit" class="btn-admin">AUTHENTICATE</button>
+        </form>
+    </div>
+</body>
+</html>

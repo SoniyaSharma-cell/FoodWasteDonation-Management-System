@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - SmartFood</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0b0e14; color: white; padding: 40px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .logout-btn { background: none; border: 1px solid #ff4d4d; color: #ff4d4d; padding: 8px 20px; border-radius: 5px; text-decoration: none; }
+        
+        /* Report Bar */
+        .report-bar { background: #161b26; padding: 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border: 1px solid #1e2533; }
+        .btn-grp a { text-decoration: none; padding: 10px 20px; border-radius: 5px; margin-left: 10px; font-weight: bold; font-size: 14px; }
+        .today-btn { background: #00d2ff; color: #000; }
+        .month-btn { background: #3a7bd5; color: #fff; }
+
+        /* Stats Cards */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+        .stat-card { background: #161b26; padding: 40px; border-radius: 15px; text-align: center; border: 1px solid #1e2533; }
+        .stat-card p { color: #8b8f9a; font-size: 14px; text-transform: uppercase; margin-bottom: 15px; font-weight: bold; }
+        .stat-card h2 { font-size: 48px; color: #00d2ff; }
+        .stat-card.meals h2 { color: #00ffaa; }
+
+        /* Table Area */
+        .table-section { background: #161b26; border-radius: 15px; padding: 30px; border: 1px solid #1e2533; }
+        .table-section h3 { margin-bottom: 20px; color: #fff; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; }
+        th { background: #f8f9fa; color: #333; text-align: center; padding: 15px; border-bottom: 2px solid #dee2e6; font-size: 14px; }
+        td { padding: 15px; color: #333; text-align: center; border-bottom: 1px solid #eee; font-size: 14px; }
+        .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; background: #003d33; color: #00ffaa; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="report-bar">
+        <span>Download System Reports:</span>
+        <div class="btn-grp">
+            <a href="/admin/report/today" class="today-btn">Today's Report</a>
+            <a href="/admin/report/monthly" class="month-btn">Monthly Summary</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Donors</p>
+            <h2>{{ donors_count }}</h2>
+        </div>
+        <div class="stat-card">
+            <p>NGOs</p>
+            <h2>{{ ngos_count }}</h2>
+        </div>
+        <div class="stat-card meals">
+            <p>Meals Saved</p>
+            <h2>{{ meals_saved }}</h2>
+        </div>
+    </div>
+
+    <div class="table-section">
+        <h3>Recent Donations</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in food_items %}
+                <tr>
+                    <td>{{ item.item_name }}</td>
+                    <td><span class="status-badge">{{ item.status }}</span></td>
+                    <td>{{ item.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
